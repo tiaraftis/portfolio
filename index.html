@@ -96,15 +96,65 @@
     .nav .nav-contact:hover, .nav .nav-contact:focus-visible { border-color: var(--wine); color: var(--wine); }
     .menu-toggle { display: none; border: 0; background: transparent; color: var(--ink); }
 
-    .hero { position: relative; isolation: isolate; overflow: hidden; padding: 76px 0 84px; color: #fff8ed; }
-    .hero::before { position: absolute; z-index: -1; top: 50%; left: 50%; width: max(100vw, 100%); height: max(100vw, 100%); transform: translate(-50%, -50%) rotate(90deg) scale(1.04); background: linear-gradient(rgba(18, 19, 27, .32), rgba(18, 19, 27, .32)), url("porfolio%20inspo/demin%20hero.jpg") center / cover no-repeat; content: ""; }
+    /* ── Hero: full viewport height so letters land at bottom of screen ── */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100vh;
+      padding-top: 60px;
+      color: #fff8ed;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+    }
+    .hero::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: linear-gradient(rgba(18, 19, 27, .42), rgba(18, 19, 27, .42)),
+                  url("porfolio%20inspo/homepage/jeans.png") center / cover no-repeat;
+      content: "";
+    }
+
+    /* ── Physics letter overlay ── */
+    .portfolio-letters {
+      position: absolute;
+      inset: 0;
+      pointer-events: none; /* Matter.js handles mouse on .hero */
+      overflow: visible;
+      z-index: 3;
+    }
+    .pl {
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      will-change: transform;
+      transform-origin: center center;
+      transition: opacity 0.15s;
+    }
+    .pl img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      draggable: false;
+    }
+    .hero { cursor: grab; }
+    .hero.dragging { cursor: grabbing; }
     .hero .eyebrow { color: #d7eff5; }
     .hero-grid {
       display: grid;
-      min-height: 510px;
       grid-template-columns: minmax(0, 1.13fr) minmax(320px, .87fr);
       align-items: center;
       gap: 50px;
+      flex: 1;
     }
     .hero-copy { position: relative; z-index: 1; padding: 14px 0 28px; }
     .hero h1 {
@@ -218,8 +268,7 @@
       .nav[data-open="true"] { display: flex; flex-direction: column; }
       .nav a { padding: 13px 0; }
       .nav .nav-contact { align-self: flex-start; margin-top: 6px; padding: 10px 15px; }
-      .hero { padding: 52px 0 58px; }
-      .hero::before { width: max(150vw, 100%); height: max(150vw, 100%); }
+      .hero { padding-top: 40px; }
       .hero-grid { grid-template-columns: 1fr; gap: 8px; }
       .hero-copy { padding: 0; }
       .hero h1 { max-width: 560px; margin: 18px 0; font-size: clamp(51px, 14vw, 78px); }
@@ -271,23 +320,37 @@
   </header>
 
   <main>
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-grid">
-        <div class="hero-copy reveal">
-          <div class="eyebrow">Independent designer · UX / Product / Web</div>
-          <h1 id="hero-title">Digital things, made with <em>feeling.</em></h1>
-          <p class="hero-intro">Thoughtful digital experiences that make the useful feel a little more human. From the first question to the final pixel.</p>
-          <div class="hero-actions">
-            <a class="button" href="#work">Explore selected work <span aria-hidden="true">↘</span></a>
-            <a class="text-link" href="#about">A little about me <span aria-hidden="true">↗</span></a>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy reveal">
+            <div class="eyebrow">Independent designer · UX / Product / Web</div>
+            <h1 id="hero-title">Digital things, made with <em>feeling.</em></h1>
+            <p class="hero-intro">Thoughtful digital experiences that make the useful feel a little more human. From the first question to the final pixel.</p>
+            <div class="hero-actions">
+              <a class="button" href="#work">Explore selected work <span aria-hidden="true">↘</span></a>
+              <a class="text-link" href="#about">A little about me <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="hero-note">Available for thoughtful collaborations</div>
           </div>
-          <div class="hero-note">Available for thoughtful collaborations</div>
-        </div>
-        <div class="hero-art" aria-label="UX Times collage with layered paper, gold beads, a starfish, shells, and a melting clock">
-          <div class="hero-collage-crop">
-            <img class="hero-collage-image" src="porfolio%20inspo/BACKPOCKET.png" alt="Back Pocket collage featuring a UX Times paper, denim pocket, gold beads, starfish, and melting clock">
+          <div class="hero-art" aria-label="UX Times collage with layered paper, gold beads, a starfish, shells, and a melting clock">
+            <div class="hero-collage-crop">
+              <img class="hero-collage-image" src="porfolio%20inspo/BACKPOCKET.png" alt="Back Pocket collage featuring a UX Times paper, denim pocket, gold beads, starfish, and melting clock">
+            </div>
           </div>
         </div>
+      </div>
+      <!-- Gold balloon letters drop in on load, spelling PORTFOLIO -->
+      <div class="portfolio-letters" aria-label="Portfolio" role="img">
+        <div class="pl" data-letter="P"><img src="porfolio%20inspo/homepage/letters/p.png" alt="P"></div>
+        <div class="pl" data-letter="O"><img src="porfolio%20inspo/homepage/letters/o.png" alt="O"></div>
+        <div class="pl" data-letter="R"><img src="porfolio%20inspo/homepage/letters/r.png" alt="R"></div>
+        <div class="pl" data-letter="T"><img src="porfolio%20inspo/homepage/letters/t.png" alt="T"></div>
+        <div class="pl" data-letter="F"><img src="porfolio%20inspo/homepage/letters/f.png" alt="F"></div>
+        <div class="pl" data-letter="O"><img src="porfolio%20inspo/homepage/letters/o.png" alt="O"></div>
+        <div class="pl" data-letter="L"><img src="porfolio%20inspo/homepage/letters/l.png" alt="L"></div>
+        <div class="pl" data-letter="I"><img src="porfolio%20inspo/homepage/letters/i.png" alt="I"></div>
+        <div class="pl" data-letter="O"><img src="porfolio%20inspo/homepage/letters/o.png" alt="O"></div>
       </div>
     </section>
 
@@ -471,6 +534,107 @@
     }
 
     document.querySelector("#year").textContent = String(new Date().getFullYear());
+
+    // ── Matter.js Physics Letters ───────────────────────────────────────
+    (function () {
+      const mjs = document.createElement('script');
+      mjs.src = 'https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js';
+      mjs.onload = startPhysics;
+      document.head.appendChild(mjs);
+
+      function startPhysics() {
+        const { Engine, Runner, Bodies, Body, World, Mouse, MouseConstraint, Events } = Matter;
+
+        const hero   = document.querySelector('.hero');
+        let W = hero.offsetWidth;
+        let H = hero.offsetHeight;
+
+        // ── Engine ──
+        const engine = Engine.create({ gravity: { x: 0, y: 2.8 } });
+        const world  = engine.world;
+
+        // ── Walls / floor ──
+        let floor, wallL, wallR;
+        function buildBounds() {
+          if (floor) World.remove(world, [floor, wallL, wallR]);
+          floor = Bodies.rectangle(W / 2, H + 25,  W * 3,  50, { isStatic: true, friction: 0.6 });
+          wallL = Bodies.rectangle(-25,  H / 2,    50, H * 4, { isStatic: true });
+          wallR = Bodies.rectangle(W + 25, H / 2,  50, H * 4, { isStatic: true });
+          World.add(world, [floor, wallL, wallR]);
+        }
+        buildBounds();
+
+        // ── Letter images ──
+        const letterFiles = ['p','o','r','t','f','o','l','i','o'];
+        const els = document.querySelectorAll('.pl');
+        // Per-letter display size (image is 1080×1350 — 4∶5 ratio)
+        const slotW = W / 9;
+        const slotH = slotW * (1350 / 1080);
+        // Physics body is smaller than image (images have whitespace padding)
+        const bodyW = slotW * 0.60;
+        const bodyH = slotH * 0.58;
+
+        const bodies = [];
+        els.forEach((el, i) => {
+          el.style.width  = slotW + 'px';
+          // Stagger drop: letters fall one after another from above
+          const startX = slotW * i + slotW / 2;
+          const startY = -slotH - i * (slotH * 0.55) - 80;
+
+          const body = Bodies.rectangle(startX, startY, bodyW, bodyH, {
+            restitution:  0.38,   // bounciness
+            friction:     0.55,
+            frictionAir:  0.007,
+            density:      0.003,
+            label:        'letter',
+          });
+          // Small random tilt so they don't all land perfectly upright
+          Body.setAngle(body, (Math.random() - 0.5) * 0.25);
+          World.add(world, body);
+          bodies.push({ el, body });
+        });
+
+        // ── Mouse drag ──
+        const mouse = Mouse.create(hero);
+        // Fix scroll offset so mouse position is accurate
+        mouse.element.removeEventListener('mousewheel', mouse.mousewheel);
+        mouse.element.removeEventListener('DOMMouseScroll', mouse.mousewheel);
+
+        const mc = MouseConstraint.create(engine, {
+          mouse,
+          constraint: { stiffness: 0.14, damping: 0.12, render: { visible: false } },
+        });
+        World.add(world, mc);
+
+        Events.on(mc, 'startdrag', () => hero.classList.add('dragging'));
+        Events.on(mc, 'enddrag',   () => hero.classList.remove('dragging'));
+
+        // ── Runner ──
+        const runner = Runner.create();
+        Runner.run(runner, engine);
+
+        // ── Sync DOM ← physics every frame ──
+        const halfSlotW = slotW / 2;
+        const halfSlotH = slotH / 2;
+        (function sync() {
+          bodies.forEach(({ el, body }) => {
+            const { x, y } = body.position;
+            const a = body.angle;
+            el.style.transform = `translate(${x - halfSlotW}px,${y - halfSlotH}px) rotate(${a}rad)`;
+            // Reveal once letter enters visible area
+            if (y > -slotH * 0.5) el.style.opacity = '1';
+          });
+          requestAnimationFrame(sync);
+        })();
+
+        // ── Resize: rebuild bounds ──
+        window.addEventListener('resize', () => {
+          W = hero.offsetWidth;
+          H = hero.offsetHeight;
+          buildBounds();
+        });
+      }
+    })();
   </script>
 </body>
 </html>
