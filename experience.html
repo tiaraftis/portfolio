@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f0e8">
+  <meta name="description" content="Experience, education, and skills for Tia Raftis, aspiring UX and product designer.">
+  <title>Experience Book — Tia Raftis</title>
+  <link rel="icon" href="porfolio%20inspo/favico.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f0e8;
+      --paper-light: #fbf9f4;
+      --ink: #211b19;
+      --muted: #716963;
+      --line: #d7cec1;
+      --wine: #741b22;
+      --wine-dark: #390b10;
+      --gold: #b48b48;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", "Helvetica Neue", sans-serif;
+      --content: 1120px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(67, 48, 34, .045) .65px, transparent .65px);
+      background-size: 5px 5px;
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: min(var(--content), calc(100% - 64px)); margin-inline: auto; }
+    .site-header { position: sticky; z-index: 20; top: 0; border-bottom: 1px solid rgba(33,27,25,.12); background: rgba(244,240,232,.94); backdrop-filter: blur(14px); }
+    .header-inner { display: flex; min-height: 76px; align-items: center; justify-content: space-between; gap: 24px; }
+    .wordmark { display: inline-flex; align-items: center; gap: 11px; font-size: 12px; font-weight: 700; letter-spacing: .09em; text-decoration: none; text-transform: uppercase; }
+    .brand-icon { display: block; width: 34px; height: 34px; flex: 0 0 34px; object-fit: contain; }
+    .nav { display: flex; align-items: center; gap: clamp(18px, 2.8vw, 36px); font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+    .nav a { text-decoration: none; transition: color .2s ease; }
+    .nav a:hover, .nav a:focus-visible { color: var(--wine); }
+    .nav [aria-current="page"] { color: var(--wine); }
+    .nav .nav-contact { padding: 11px 15px; border: 1px solid var(--ink); border-radius: 2px; }
+    .menu-toggle { display: none; width: 40px; height: 40px; place-items: center; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+    .menu-toggle svg { width: 21px; height: 21px; }
+
+    main { min-height: calc(100vh - 142px); }
+    .page-intro { padding: 85px 0 56px; border-bottom: 1px solid rgba(255,255,255,.2); background: linear-gradient(rgba(35, 0, 5, .76), rgba(35, 0, 5, .76)), url("porfolio%20inspo/backgrounds%3F/red%20leather.png") center 48% / cover no-repeat; color: #fff8ed; }
+    .eyebrow { color: #d7eff5; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { max-width: 760px; margin: 18px 0 17px; font: 500 clamp(54px, 7vw, 90px)/.98 var(--serif); }
+    .intro-copy { max-width: 570px; margin: 0; color: #fff8ed; font-size: 15px; line-height: 1.75; }
+    .experience-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(240px, .7fr); gap: 70px; padding: 56px 0 100px; }
+    .section-title { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin: 0 0 24px; padding-bottom: 13px; border-bottom: 1px solid var(--ink); }
+    .section-title h2 { margin: 0; font: 500 34px/1.1 var(--serif); }
+    .section-title span { color: var(--muted); font-size: 9px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+    .timeline { position: relative; margin-left: 5px; padding-left: 28px; border-left: 1px solid #bcae9f; }
+    .timeline-entry { position: relative; padding: 0 0 34px; }
+    .timeline-entry:last-child { padding-bottom: 0; }
+    .timeline-entry::before { position: absolute; top: 4px; left: -33px; width: 9px; height: 9px; border: 1px solid var(--wine); border-radius: 50%; background: var(--paper); content: ""; }
+    .entry-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px 16px; color: var(--wine); font-size: 9px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+    .timeline-entry h3 { margin: 9px 0 4px; font: 500 25px/1.15 var(--serif); }
+    .entry-organization { margin: 0; color: #514944; font-size: 13px; font-weight: 600; }
+    .entry-description { max-width: 590px; margin: 11px 0 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
+    .entry-bullets { display: grid; gap: 8px; max-width: 620px; margin: 12px 0 0; padding-left: 17px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .placeholder-note { display: inline-block; margin-top: 10px; color: #82776e; font-size: 10px; font-style: italic; }
+    .sidebar-section + .sidebar-section { margin-top: 48px; }
+    .sidebar-section h2 { margin: 0 0 14px; padding-bottom: 11px; border-bottom: 1px solid var(--ink); font: 500 27px/1.1 var(--serif); }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .skill-list li { padding: 7px 10px; border: 1px solid #c9bdae; color: #514944; font-size: 10px; }
+    .skill-group + .skill-group { margin-top: 20px; }
+    .skill-group h3 { margin: 0 0 9px; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .resume-panel { padding: 17px 0 0; border-top: 1px solid var(--line); }
+    .resume-panel p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .resume-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 15px; color: var(--wine); font-size: 11px; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .resume-link[aria-disabled="true"] { color: #82776e; cursor: not-allowed; }
+    .contact-band { padding: 26px 0; background: var(--wine-dark); color: #f7efe4; }
+    .contact-band-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .contact-band p { margin: 0; font: 500 25px/1.2 var(--serif); }
+    .contact-band a { color: #e9d8bd; font-size: 11px; font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .book-area { display: grid; min-height: calc(100vh - 142px); align-content: center; padding: 46px 0 54px; background: radial-gradient(ellipse at 50% 43%, #f9f5ed 0, #eee8dd 65%, #e5ddd1 100%); }
+    .book-heading { margin: 0 0 28px; text-align: center; }
+    .book-heading .eyebrow { color: var(--wine); }
+    .book-heading h1 { margin: 9px 0 0; font-size: clamp(32px, 4vw, 48px); }
+    .book-viewer { width: min(100%, 980px); margin-inline: auto; perspective: 2200px; }
+    .book-cover-view { display: grid; justify-items: center; gap: 13px; }
+    .book-cover-button { display: block; width: min(42vw, 360px); padding: 0; overflow: hidden; border: 0; background: transparent; box-shadow: 0 22px 40px rgba(37, 22, 16, .28); cursor: pointer; transition: transform .25s ease, box-shadow .25s ease; }
+    .book-cover-button:hover { transform: translateY(-5px) rotate(-.5deg); box-shadow: 0 30px 48px rgba(37, 22, 16, .32); }
+    .book-cover-button:focus-visible, .page-turner:focus-visible, .book-back:focus-visible { outline: 3px solid #197b92; outline-offset: 4px; }
+    .book-cover-button img { display: block; width: 100%; height: auto; }
+    .book-cover-label { color: var(--wine); font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .book-open[hidden], .book-cover-view[hidden] { display: none; }
+    .book-open { position: relative; }
+    .book-spread { position: relative; display: grid; grid-template-columns: 1fr 1fr; width: 100%; aspect-ratio: 1.6; filter: drop-shadow(0 22px 28px rgba(37,22,16,.22)); }
+    .book-spread[hidden] { display: none; }
+    .book-page { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: #f5f0e4; }
+    .book-page img { display: block; width: 100%; height: 100%; object-fit: fill; }
+    .book-page-left { border-right: 1px solid rgba(67,48,34,.22); }
+    .book-page-right { border-left: 1px solid rgba(67,48,34,.16); }
+    .page-turner { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
+    .page-turner img { pointer-events: none; }
+    .page-back-turner { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
+    .page-back-turner img { pointer-events: none; }
+    .book-spread-next { position: absolute; inset: 0; visibility: hidden; opacity: 0; }
+    .book-open.is-flipping .book-spread-next { visibility: visible; opacity: 1; transition: opacity .62s ease .18s; }
+    .book-open.is-flipping .book-spread-current .book-page-left { opacity: .15; transition: opacity .55s ease; }
+    .book-open.is-flipping .page-turn-sheet { z-index: 3; transform-origin: left center; transform-style: preserve-3d; backface-visibility: hidden; animation: turn-book-page .82s cubic-bezier(.65,.02,.34,1) forwards; box-shadow: -12px 4px 24px rgba(30,18,12,.26); }
+    .page-turn-sheet > img { backface-visibility: hidden; }
+    .book-open.is-flipping-back #spread-current { position: absolute; inset: 0; z-index: 0; visibility: visible; opacity: 1; transition: opacity .62s ease .18s; }
+    .book-open.is-flipping-back #spread-next { z-index: 1; }
+    .book-open.is-flipping-back .page-back-sheet { z-index: 3; transform-origin: right center; transform-style: preserve-3d; backface-visibility: hidden; animation: turn-book-page-back .82s cubic-bezier(.65,.02,.34,1) forwards; box-shadow: 12px 4px 24px rgba(30,18,12,.26); }
+    .page-back-sheet > img { backface-visibility: hidden; }
+    @keyframes turn-book-page { 0% { transform: rotateY(0); } 38% { transform: rotateY(-98deg); } 100% { transform: rotateY(-180deg); } }
+    @keyframes turn-book-page-back { 0% { transform: rotateY(0); } 38% { transform: rotateY(98deg); } 100% { transform: rotateY(180deg); } }
+    .book-controls { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 20px; }
+    .book-back { min-height: 40px; padding: 0 15px; border: 1px solid #8a7468; background: transparent; color: var(--ink); font: 600 10px var(--sans); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+    .book-back[hidden] { display: none; }
+    .book-hint { color: #5f554d; font-size: 11px; }
+    footer { padding: 18px 0; background: var(--wine-dark); color: #c7b6ac; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 15px; border-top: 1px solid rgba(247,239,228,.2); padding-top: 16px; font-size: 9px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; }
+    .footer-inner a { color: #f7efe4; text-decoration: none; }
+    @media (max-width: 780px) {
+      .experience-layout { grid-template-columns: minmax(0, 1fr) minmax(205px, .65fr); gap: 34px; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 40px, var(--content)); }
+      .header-inner { min-height: 66px; }
+      .menu-toggle { display: inline-grid; }
+      .nav { position: absolute; top: 65px; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 20px 17px; border-bottom: 1px solid var(--line); background: var(--paper); }
+      .nav[data-open="true"] { display: flex; flex-direction: column; }
+      .nav a { padding: 13px 0; }
+      .nav .nav-contact { align-self: flex-start; margin-top: 6px; padding: 10px 15px; }
+      .page-intro { padding: 55px 0 38px; }
+      h1 { font-size: clamp(51px, 13vw, 68px); }
+      .experience-layout { grid-template-columns: 1fr; gap: 48px; padding: 38px 0 64px; }
+      .section-title h2 { font-size: 30px; }
+      .sidebar-section + .sidebar-section { margin-top: 38px; }
+      .contact-band-inner { align-items: flex-start; flex-direction: column; }
+      .book-area { min-height: calc(100vh - 132px); padding: 38px 0 42px; }
+      .book-cover-button { width: min(72vw, 330px); }
+      .book-viewer { width: 100%; }
+      .book-spread { width: 100%; }
+      .book-controls { flex-wrap: wrap; gap: 10px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .book-cover-button { transition: none; } .book-open.is-flipping .book-spread-next, .book-open.is-flipping .book-spread-current .book-page-left, .book-open.is-flipping-back #spread-current { transition-duration: .01ms; } .book-open.is-flipping .page-turner, .book-open.is-flipping-back .page-back-turner { animation-duration: .01ms; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="index.html" aria-label="Tia Raftis, home"><img class="brand-icon" src="porfolio%20inspo/favico.ico" alt="" aria-hidden="true"><span>Tia Raftis</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav" id="main-nav" aria-label="Main navigation">
+        <a href="index.html#work">Work</a>
+        <a href="experience.html" aria-current="page">Experience</a>
+        <a class="nav-contact" href="contact.html">Contact <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="book-area" aria-labelledby="book-heading">
+      <div class="wrap">
+        <div class="book-heading">
+          <div class="eyebrow">A little about me</div>
+          <h1 id="book-heading">Experience, in pages</h1>
+        </div>
+
+        <div class="book-viewer" id="experience-book">
+          <div class="book-cover-view" id="book-cover-view">
+            <button class="book-cover-button" id="open-book" type="button" aria-label="Open book cover and view pages 1 and 2">
+              <img src="porfolio%20inspo/BOOK/COVER.png" alt="About Me book cover">
+            </button>
+            <span class="book-cover-label">Cover</span>
+          </div>
+
+          <div class="book-open" id="book-open" hidden aria-label="Open experience book">
+            <div class="book-spread book-spread-next" id="spread-next" aria-label="Pages 3 and 4">
+              <div class="book-page book-page-left page-back-sheet" id="page-three-sheet">
+                <button class="page-back-turner" id="turn-back-to-first-spread" type="button" aria-label="Turn page 3 back to pages 1 and 2">
+                  <img src="porfolio%20inspo/BOOK/PAGE3.png" alt="Book page 3, UX design internship">
+                </button>
+              </div>
+              <div class="book-page book-page-right"><img src="porfolio%20inspo/BOOK/PAGE4.png" alt="Book page 4, education and skills"></div>
+            </div>
+            <div class="book-spread book-spread-current" id="spread-current" aria-label="Pages 1 and 2">
+              <div class="book-page book-page-left"><img src="porfolio%20inspo/BOOK/PAGE1.png" alt="Book page 1, freelance design and web development experience"></div>
+              <div class="book-page book-page-right page-turn-sheet" id="page-two-sheet">
+                <button class="page-turner" id="turn-to-next" type="button" aria-label="Turn page 2 to reveal page 3 on the left and page 4 on the right">
+                  <img src="porfolio%20inspo/BOOK/PAGE2.png" alt="Book page 2, freelance project responsibilities">
+                </button>
+              </div>
+            </div>
+            <div class="book-controls">
+              <button class="book-back" id="back-to-cover" type="button">Back to cover</button>
+              <span class="book-hint" id="book-hint">Select page 2 to turn the page</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Tia Raftis · Designed with intention</span>
+      <a href="index.html">Back to home ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector("#main-nav");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
+      navigation.dataset.open = String(!isOpen);
+    });
+
+    navigation.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        navigation.dataset.open = "false";
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation");
+      }
+    });
+
+    const coverView = document.querySelector("#book-cover-view");
+    const openBook = document.querySelector("#book-open");
+    const currentSpread = document.querySelector("#spread-current");
+    const nextSpread = document.querySelector("#spread-next");
+    const pageTurner = document.querySelector("#turn-to-next");
+    const pageTurnSheet = document.querySelector("#page-two-sheet");
+    const pageBackTurner = document.querySelector("#turn-back-to-first-spread");
+    const pageBackSheet = document.querySelector("#page-three-sheet");
+    const backToCover = document.querySelector("#back-to-cover");
+    const bookHint = document.querySelector("#book-hint");
+    let isFlipping = false;
+
+    document.querySelector("#open-book").addEventListener("click", () => {
+      coverView.hidden = true;
+      openBook.hidden = false;
+      bookHint.textContent = "Select page 2 to turn the page";
+    });
+
+    const finishPageTurn = () => {
+      if (!isFlipping) return;
+      currentSpread.hidden = true;
+      nextSpread.hidden = false;
+      currentSpread.classList.remove("book-spread-next");
+      currentSpread.classList.add("book-spread-current");
+      nextSpread.classList.remove("book-spread-next");
+      nextSpread.classList.add("book-spread-current");
+      openBook.classList.remove("is-flipping");
+      pageTurner.disabled = true;
+      bookHint.textContent = "Pages 3 and 4";
+      isFlipping = false;
+    };
+
+    pageTurner.addEventListener("click", () => {
+      if (isFlipping) return;
+      isFlipping = true;
+      nextSpread.hidden = false;
+      nextSpread.classList.remove("book-spread-current");
+      nextSpread.classList.add("book-spread-next");
+      openBook.classList.add("is-flipping");
+      bookHint.textContent = "Turning to pages 3 and 4";
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        finishPageTurn();
+        return;
+      }
+      pageTurnSheet.addEventListener("animationend", finishPageTurn, { once: true });
+      window.setTimeout(finishPageTurn, 1100);
+    });
+
+    const finishPageBack = () => {
+      if (!isFlipping) return;
+      nextSpread.hidden = true;
+      currentSpread.hidden = false;
+      currentSpread.classList.remove("book-spread-next");
+      currentSpread.classList.add("book-spread-current");
+      nextSpread.classList.remove("book-spread-current");
+      nextSpread.classList.add("book-spread-next");
+      openBook.classList.remove("is-flipping-back");
+      pageTurner.disabled = false;
+      bookHint.textContent = "Select page 2 to turn the page";
+      isFlipping = false;
+    };
+
+    pageBackTurner.addEventListener("click", () => {
+      if (isFlipping) return;
+      isFlipping = true;
+      currentSpread.hidden = false;
+      currentSpread.classList.remove("book-spread-current");
+      currentSpread.classList.add("book-spread-next");
+      openBook.classList.add("is-flipping-back");
+      bookHint.textContent = "Turning back to pages 1 and 2";
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        finishPageBack();
+        return;
+      }
+
+      pageBackSheet.addEventListener("animationend", finishPageBack, { once: true });
+      window.setTimeout(finishPageBack, 1100);
+    });
+
+    backToCover.addEventListener("click", () => {
+      if (isFlipping) return;
+      openBook.hidden = true;
+      openBook.classList.remove("is-flipping");
+      openBook.classList.remove("is-flipping-back");
+      currentSpread.hidden = false;
+      currentSpread.classList.remove("book-spread-next");
+      currentSpread.classList.add("book-spread-current");
+      nextSpread.hidden = true;
+      nextSpread.classList.add("book-spread-next");
+      nextSpread.classList.remove("book-spread-current");
+      pageTurner.disabled = false;
+      pageBackTurner.disabled = false;
+      coverView.hidden = false;
+      bookHint.textContent = "Select page 2 to turn the page";
+    });
+
+    document.querySelector("#year").textContent = String(new Date().getFullYear());
+  </script>
+</body>
+</html>
