@@ -156,7 +156,7 @@
       gap: 50px;
       flex: 1;
     }
-    .hero-copy { position: relative; z-index: 1; padding: 14px 0 28px; }
+    .hero-copy { position: relative; z-index: 1; padding: 14px 0 28px; -webkit-user-select: none; user-select: none; }
     .hero h1 {
       max-width: 760px;
       margin: 22px 0 24px;
@@ -164,6 +164,9 @@
       letter-spacing: 0;
     }
     .hero h1 em { color: #f0d18a; font-weight: 500; }
+    .hero-adjective { display: inline-grid; vertical-align: baseline; }
+    .hero-adjective::after, #hero-adjective { grid-area: 1 / 1; white-space: nowrap; }
+    .hero-adjective::after { visibility: hidden; content: "useful"; }
     .hero-intro { max-width: 490px; margin: 0; color: #fff8ed; font-size: 16px; line-height: 1.75; }
     .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 32px; }
     .button {
@@ -195,21 +198,27 @@
       min-height: 570px;
     }
     .hero-collage-crop { position: absolute; inset: 0; overflow: hidden; aspect-ratio: .902 / 1; }
-    .hero-collage-image { position: absolute; inset: 0; display: block; width: 100%; max-width: none; height: 100%; object-fit: contain; object-position: center; }
+    .hero-collage-image { position: absolute; inset: 0; display: block; width: 100%; max-width: none; height: 100%; object-fit: contain; object-position: center; -webkit-user-drag: none; -webkit-user-select: none; user-select: none; }
 
-    .work { padding: 72px 0 112px; border-top: 1px solid var(--line); }
+    .work { padding: 72px 0 112px; border-top: 1px solid var(--line); margin-inline: 10%; border-radius: 4px; }
     .work .section-heading p { max-width: 340px; margin: 0 0 5px; color: var(--muted); font-size: 13px; line-height: 1.65; }
     .work-controls { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin-bottom: 24px; }
     .work-count { color: var(--muted); font-size: 11px; letter-spacing: .05em; }
     .filters { display: flex; flex-wrap: wrap; gap: 7px; }
     .filter-button { min-height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 99px; background: transparent; color: var(--muted); cursor: pointer; letter-spacing: .07em; transition: color .2s ease, background .2s ease, border .2s ease; }
     .filter-button:hover, .filter-button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper-light); }
-    .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 25px; }
-    .project-card { min-width: 0; border-top: 1px solid var(--ink); }
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 25px; }
+    .project-card { min-width: 0; }
     .project-card[hidden] { display: none; }
-    .project-art { position: relative; display: grid; min-height: 340px; overflow: hidden; place-items: center; background: #c8dce0 url("porfolio%20inspo/backgrounds%3F/blue%20tile.jpg") center / cover no-repeat; }
-    .art-one, .art-two, .art-three { background-color: #c8dce0; }
-    .record-turntable { display: grid; width: min(84%, 300px); aspect-ratio: 1; place-items: center; filter: drop-shadow(0 18px 16px rgba(36, 16, 25, .2)); }
+    .project-art { position: relative; display: grid; min-height: 383px; overflow: hidden; place-items: center; background: #c8dce0 url("porfolio%20inspo/backgrounds%3F/blue%20tile.jpg") center / 100% 100%; }
+    .art-one, .art-two, .art-three, .art-four { background-color: #c8dce0; }
+    .record-turntable { display: grid; width: min(84%, 338px); aspect-ratio: 1; place-items: center; filter: drop-shadow(0 18px 16px rgba(36, 16, 25, .2)); }
+    .project-card:nth-child(odd) .record-turntable { transform: translateX(-125vw) rotate(-18deg) scale(.82); }
+    .project-card:nth-child(even) .record-turntable { transform: translateX(125vw) rotate(18deg) scale(.82); }
+    .project-card.is-visible:nth-child(odd) .record-turntable { animation: record-arrive-left 1.15s cubic-bezier(.2,.75,.25,1) both; }
+    .project-card.is-visible:nth-child(even) .record-turntable { animation: record-arrive-right 1.15s cubic-bezier(.2,.75,.25,1) both; }
+    .project-card.is-visible:nth-child(3) .record-turntable { animation-delay: .14s; }
+    .project-card.is-visible:nth-child(4) .record-turntable { animation-delay: .28s; }
     .vinyl-disc { position: relative; width: 100%; aspect-ratio: 1; overflow: hidden; border: 1px solid rgba(39, 5, 28, .4); border-radius: 50%; background: #701044 url("porfolio%20inspo/works%20page/records.jpg") center / cover no-repeat; animation: record-spin 4s linear infinite; }
     .project-card:hover .vinyl-disc { animation-duration: 2s; }
     .record-label { position: absolute; z-index: 1; top: 50%; left: 50%; width: 33%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 1px solid rgba(59, 38, 41, .32); border-radius: 50%; background: #eaded3; box-shadow: 0 0 0 3px rgba(234, 222, 211, .2); }
@@ -219,6 +228,8 @@
     .project-meta { color: var(--wine); font-size: 9px; }
     .project-caption h3 { margin: 0; font: 500 30px/1.1 var(--serif); }
     @keyframes record-spin { to { transform: rotate(360deg); } }
+    @keyframes record-arrive-left { to { transform: translateX(0) rotate(0) scale(1); } }
+    @keyframes record-arrive-right { to { transform: translateX(0) rotate(0) scale(1); } }
 
     .about { padding: 92px 0 100px; background: linear-gradient(rgba(35, 0, 5, .84), rgba(35, 0, 5, .84)), url("porfolio%20inspo/backgrounds%3F/iredensent.jpg") center / cover no-repeat; color: #fff8ed; }
     .about-grid { display: grid; grid-template-columns: .82fr 1.18fr; gap: 9%; }
@@ -248,6 +259,7 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       .vinyl-disc { animation: none !important; }
+      .record-turntable { transform: none !important; animation: none !important; }
     }
     @media (max-width: 850px) {
       .hero-grid { grid-template-columns: 1fr 1fr; gap: 18px; }
@@ -325,7 +337,7 @@
         <div class="hero-grid">
           <div class="hero-copy reveal">
             <div class="eyebrow">Independent designer · UX / Product / Web</div>
-            <h1 id="hero-title">Digital things, made with <em>feeling.</em></h1>
+            <h1 id="hero-title">Making digital experiences feel <em><span class="hero-adjective"><span id="hero-adjective">clear</span></span></em></h1>
             <p class="hero-intro">Thoughtful digital experiences that make the useful feel a little more human. From the first question to the final pixel.</p>
             <div class="hero-actions">
               <a class="button" href="#work">Explore selected work <span aria-hidden="true">↘</span></a>
@@ -394,6 +406,17 @@
             </div>
             <div class="project-caption"><div class="project-meta">03 · Selected project</div><h3>Gluten Free Gems by Em</h3></div>
           </article>
+          <article class="project-card" data-tags="web ux">
+            <div class="project-art art-four" aria-hidden="true">
+              <div class="record-turntable">
+                <div class="vinyl-disc">
+                  <span class="record-label"></span>
+                  <svg class="record-title" viewBox="0 0 300 300"><defs><path id="new-project-arc" d="M 28,150 A 122,122 0 0,1 272,150"/></defs><text><textPath href="#new-project-arc" startOffset="50%" text-anchor="middle">new project</textPath></text></svg>
+                </div>
+              </div>
+            </div>
+            <div class="project-caption"><div class="project-meta">04 · Selected project</div><h3>New Project</h3></div>
+          </article>
         </div>
       </div>
     </section>
@@ -411,7 +434,7 @@
           <div class="about-details">
             <div class="detail"><span>Focus</span><p>Product design · UX / UI · Web design</p></div>
             <div class="detail"><span>Currently</span><p>Open to select roles and collaborations</p></div>
-            <div class="detail"><span>Based in</span><p>Add your city / time zone</p></div>
+            <div class="detail"><span>Based in</span><p>Chicago, Illinois</p></div>
             <div class="detail"><span>Résumé</span><p>Add a link to your résumé</p></div>
           </div>
         </div>
@@ -433,6 +456,40 @@
     const visibleCount = document.querySelector("#visible-count");
     const menuToggle = document.querySelector(".menu-toggle");
     const navigation = document.querySelector("#main-nav");
+
+    const heroAdjective = document.querySelector("#hero-adjective");
+    const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (heroAdjective && !prefersReducedMotion) {
+      const adjectives = ["clear", "human", "useful"];
+      let wordIndex = 0;
+      const typeNextWord = () => {
+        wordIndex = (wordIndex + 1) % adjectives.length;
+        const nextWord = adjectives[wordIndex];
+        const removeCharacter = () => {
+          if (heroAdjective.textContent.length) {
+            heroAdjective.textContent = heroAdjective.textContent.slice(0, -1);
+            window.setTimeout(removeCharacter, 55);
+          } else {
+            let characterIndex = 0;
+            const addCharacter = () => {
+              heroAdjective.textContent = nextWord.slice(0, ++characterIndex);
+              if (characterIndex < nextWord.length) window.setTimeout(addCharacter, 90);
+              else window.setTimeout(typeNextWord, 1400);
+            };
+            window.setTimeout(addCharacter, 240);
+          }
+        };
+        removeCharacter();
+      };
+      window.setTimeout(typeNextWord, 1400);
+    }
+
+    const workEntrance = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle("is-visible", entry.isIntersecting);
+      });
+    }, { threshold: 0.2 });
+    projectCards.forEach((card) => workEntrance.observe(card));
 
     filterButtons.forEach((button) => {
       button.addEventListener("click", () => {
