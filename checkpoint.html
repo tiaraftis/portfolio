@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f0e8">
+  <meta name="description" content="Checkpoint UX case study by Tia Raftis, including project context, design process, and interactive prototype.">
+  <title>Checkpoint — Tia Raftis</title>
+  <link rel="icon" href="porfolio%20inspo/favico.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f0e8;
+      --ink: #211b19;
+      --muted: #716963;
+      --line: #d7cec1;
+      --wine: #701044;
+      --wine-dark: #390b10;
+      --gold: #f0d18a;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", "Helvetica Neue", sans-serif;
+      --content: 1240px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(67, 48, 34, .045) .65px, transparent .65px);
+      background-size: 5px 5px;
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: min(var(--content), calc(100% - 64px)); margin-inline: auto; }
+    .site-header { position: sticky; z-index: 20; top: 0; border-bottom: 1px solid rgba(33,27,25,.12); background: rgba(244,240,232,.94); backdrop-filter: blur(14px); }
+    .header-inner { display: flex; min-height: 76px; align-items: center; justify-content: space-between; gap: 24px; }
+    .wordmark { display: inline-flex; align-items: center; gap: 11px; font-size: 12px; font-weight: 700; letter-spacing: .09em; text-decoration: none; text-transform: uppercase; }
+    .brand-icon { display: block; width: 34px; height: 34px; flex: 0 0 34px; object-fit: contain; }
+    .nav { display: flex; align-items: center; gap: clamp(20px, 3.2vw, 42px); font-size: 11px; font-weight: 600; letter-spacing: .11em; text-transform: uppercase; }
+    .nav a { text-decoration: none; transition: color .2s ease; }
+    .nav a:hover, .nav a:focus-visible { color: var(--wine); }
+    .nav .nav-contact { padding: 11px 16px; border: 1px solid var(--ink); border-radius: 2px; }
+    .menu-toggle { display: none; width: 40px; height: 40px; place-items: center; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+    .menu-toggle svg { width: 21px; height: 21px; }
+    main { padding: clamp(38px, 6vw, 76px) 0 64px; }
+    .project-page { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+    .project-topline { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 16px; color: var(--wine); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .project-topline a { text-decoration: none; text-underline-offset: 4px; }
+    .project-topline a:hover, .project-topline a:focus-visible { text-decoration: underline; }
+    h1 { margin: 0; color: var(--wine-dark); font: 500 58px/1.04 var(--serif); }
+    .project-intro { max-width: 650px; margin: 14px 0 38px; color: #514944; font-size: 15px; line-height: 1.7; }
+    .case-section { padding: 34px 0; }
+    .case-section h2 { margin: 0 0 22px; color: var(--wine-dark); font: 500 32px/1.12 var(--serif); }
+    .section-lead { max-width: 800px; margin: -10px 0 22px; color: #514944; font-size: 14px; line-height: 1.7; }
+    .overview-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 36px; }
+    .overview-item { padding: 15px 0; border-top: 1px solid var(--line); }
+    .overview-item dt, .placeholder-label { margin: 0 0 7px; color: var(--wine); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .overview-item dd { margin: 0; color: #514944; font-size: 14px; line-height: 1.65; }
+    .placeholder-copy { color: #716963; font-style: italic; }
+    .persona-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .persona-card { min-width: 0; }
+    .persona-card .image-placeholder { aspect-ratio: 1.41; min-height: 0; padding: 12px; overflow: hidden; }
+    .image-viewer-button { display: block; width: 100%; height: 100%; padding: 0; overflow: hidden; border: 0; background: transparent; cursor: zoom-in; }
+    .image-viewer-button img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .image-viewer-button:focus-visible { outline: 3px solid var(--wine); outline-offset: -3px; }
+    .iteration-image-frame { display: grid; width: min(100%, 262.5px); height: min(54vh, 465px); min-height: 225px; aspect-ratio: 393 / 852; margin-inline: auto; place-items: center; overflow: hidden; }
+    .iteration-image-frame .image-viewer-button img { width: auto; max-width: 100%; height: 100%; margin-inline: auto; object-fit: contain; }
+    .persona-viewer { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 48px; border: 0; background: rgba(17, 12, 16, .97); color: #fff8ed; }
+    .persona-viewer::backdrop { background: rgba(17, 12, 16, .97); }
+    .persona-viewer[open] { display: grid; place-items: center; }
+    .persona-viewer img { display: block; width: 100%; height: min(92vh, 1050px); max-width: 1500px; object-fit: contain; }
+    .persona-viewer-close { position: fixed; z-index: 1; top: 16px; right: 18px; display: grid; width: 48px; height: 48px; place-items: center; padding: 0; border: 1px solid rgba(255,248,237,.75); border-radius: 50%; background: rgba(17,12,16,.55); color: #fff8ed; font: 400 32px/1 var(--sans); cursor: pointer; }
+    .persona-viewer-close:hover { background: rgba(255,248,237,.14); }
+    .persona-viewer-close:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .image-placeholder { display: grid; min-height: 300px; place-items: center; color: #514944; text-align: center; }
+    .image-placeholder strong { display: block; margin-bottom: 8px; color: var(--wine); font: 500 24px/1.2 var(--serif); }
+    .image-placeholder span { max-width: 260px; font-size: 12px; line-height: 1.6; }
+    .persona-note { margin: 18px 0 0; padding-left: 14px;  color: #514944; font-size: 12px; line-height: 1.7; }
+    .research-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 36px; }
+    .research-item { padding: 17px 0; border-top: 1px solid var(--line); }
+    .research-item h3, .iteration-caption h3, .error-caption h3 { margin: 0 0 8px; color: var(--wine); font: 500 20px/1.2 var(--serif); }
+    .research-item p, .iteration-caption p, .error-caption p { margin: 0; color: #514944; font-size: 13px; line-height: 1.7; }
+    .iteration-list { display: grid; gap: 28px; }
+    .error-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+    .iteration-item, .error-item { padding-top: 20px; border-top: 1px solid var(--line); }
+    .comparison-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .iteration-panel { min-width: 0; }
+    .iteration-panel .placeholder-label { width: min(100%, 350px); margin: 0 auto 8px; text-align: left; }
+    .iteration-caption, .error-caption { margin-top: 15px; }
+    .error-item { min-width: 0; padding-top: 20px; border-top: 1px solid var(--line); }
+    .error-image-frame { width: min(100%, 262.5px); height: min(54vh, 465px); min-height: 225px; aspect-ratio: 393 / 852; margin-inline: auto; overflow: hidden; }
+    .error-image-frame .image-viewer-button img { width: auto; max-width: 100%; height: 100%; margin-inline: auto; object-fit: contain; }
+    .error-caption { margin-top: 15px; }
+    .error-caption h3 { margin-bottom: 16px; }
+    .error-caption p + p { margin-top: 12px; }
+    .error-caption strong { color: var(--wine-dark); }
+    .prototype-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 12px; }
+    .prototype-heading h2 { margin: 0; font: 500 24px/1.2 var(--serif); }
+    .figma-fallback { color: var(--wine); font-size: 12px; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .prototype-frame { width: 100%; height: min(78vh, 820px); min-height: 620px; overflow: hidden; border: 1px solid rgba(33,27,25,.24); background: #e8e4dc; box-shadow: 0 16px 38px rgba(48,27,21,.14); }
+    .prototype-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+    footer { padding: 20px 0; background: rgba(244,240,232,.93); color: #000; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 15px; border-top: 1px solid rgba(247,239,228,.2); padding-top: 18px; font-size: 9px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; }
+    .footer-inner a { color: #211b19; text-decoration: none; }
+    .footer-inner a:hover, .footer-inner a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+    @media (max-width: 620px) {
+      .wrap, .project-page { width: calc(100% - 40px); }
+      .header-inner { min-height: 66px; }
+      .menu-toggle { display: inline-grid; }
+      .nav { position: absolute; top: 65px; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 20px 17px; border-bottom: 1px solid var(--line); background: var(--paper); }
+      .nav[data-open="true"] { display: flex; flex-direction: column; }
+      .nav a { padding: 13px 0; }
+      .nav .nav-contact { align-self: flex-start; margin-top: 6px; padding: 10px 15px; }
+      main { padding: 32px 0 42px; }
+      .project-topline { align-items: flex-start; }
+      h1 { font-size: 42px; }
+      .project-intro { margin-bottom: 28px; font-size: 14px; }
+      .case-section { padding: 27px 0; }
+      .case-section h2 { font-size: 27px; }
+      .overview-grid, .research-grid, .persona-grid { grid-template-columns: 1fr; }
+      .image-placeholder { min-height: 220px; }
+      .comparison-grid { grid-template-columns: 1fr; }
+      .comparison-grid .image-placeholder { min-height: 210px; }
+      .error-list { grid-template-columns: 1fr; gap: 24px; }
+      .error-image-frame { width: min(100%, 262.5px); height: min(54vh, 465px); min-height: 225px; }
+      .iteration-image-frame { height: min(54vh, 465px); min-height: 225px; }
+      .persona-viewer { padding: 56px 16px 24px; }
+      .persona-viewer img { height: calc(100vh - 80px); }
+      .persona-viewer-close { top: 10px; right: 10px; }
+      .prototype-heading { align-items: flex-start; flex-direction: column; gap: 8px; }
+      .prototype-heading h2 { font-size: 22px; }
+      .prototype-frame { height: min(72vh, 700px); min-height: 480px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="index.html" aria-label="Tia Raftis, home"><img class="brand-icon" src="porfolio%20inspo/favico.ico" alt="" aria-hidden="true"><span>Tia Raftis</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav" id="main-nav" aria-label="Main navigation">
+        <a href="index.html#work">Work</a>
+        <a href="experience.html">Experience</a>
+        <a class="nav-contact" href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="project-page" aria-labelledby="project-title">
+      <div class="project-topline">
+        <a href="index.html#work">← Selected work</a>
+        <span>04 · UX Case Study</span>
+      </div>
+      <h1 id="project-title">Checkpoint</h1>
+      <section class="case-section" aria-labelledby="overview-title">
+        <h2 id="overview-title">Project Overview</h2>
+        <dl class="overview-grid">
+          <div class="overview-item">
+            <dt>What is Checkpoint?</dt>
+            <dd class="placeholder-copy">Checkpoint is a mobile app concept that encourages college students to attend class and stay active. Students earn points by walking and can redeem them at participating campus locations.</dd>
+          </div>
+          <div class="overview-item">
+            <dt>Who is it for?</dt>
+            <dd class="placeholder-copy">Checkpoint is designed to give students extrinsic motivation to walk to class and exercise. By earning points for walking and redeeming them at participating campus locations, students have an added incentive to stay active and get to class.</dd>
+          </div>
+          <div class="overview-item">
+            <dt>My role</dt>
+            <dd class="placeholder-copy">I worked on UX design and usability testing. I helped shape the experience of choosing a walk, earning points, and finding rewards. I also tested how easily people could complete key tasks in the prototype.</dd>
+            <dd class="placeholder-copy"><strong>Collaborators:</strong> Eliza Frank and Hannah Crim</dd>
+          </div>
+          <div class="overview-item">
+            <dt>Project timeline</dt>
+            <dd class="placeholder-copy">One academic semester. [January 2024 - May 2024]</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="case-section" aria-labelledby="personas-title">
+        <h2 id="personas-title">Target Users &amp; Proto-Personas</h2>
+        <p class="section-lead">These two hypothetical student-user profiles helped frame the design direction. They are not actual research participants.</p>
+        <div class="persona-grid">
+          <figure class="persona-card">
+            <div class="image-placeholder">
+              <button class="image-viewer-button" type="button" data-persona-src="porfolio%20inspo/anna-persona.png" data-persona-alt="Anna persona image" aria-label="View Anna persona full screen">
+                <img src="porfolio%20inspo/anna-persona.png" alt="Anna persona image">
+              </button>
+            </div>
+            <figcaption class="placeholder-label">Proto-persona · Anna</figcaption>
+          </figure>
+          <figure class="persona-card">
+            <div class="image-placeholder">
+              <button class="image-viewer-button" type="button" data-persona-src="porfolio%20inspo/john-persona.png" data-persona-alt="John persona image" aria-label="View John persona full screen">
+                <img src="porfolio%20inspo/john-persona.png" alt="John persona image">
+              </button>
+            </div>
+            <figcaption class="placeholder-label">Proto-persona · John</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="research-title">
+        <h2 id="research-title">Research &amp; Testing</h2>
+        <div class="research-grid">
+          <div class="research-item">
+            <h3>What we wanted to learn</h3>
+            <p class="placeholder-copy">We wanted to explore what might motivate college students to walk to class and exercise more often, and what barriers could make that difficult. Our proto-personas highlighted possible challenges such as bad weather, low motivation, and finding exercise enjoyable.</p>
+          </div>
+          <div class="research-item">
+            <h3>Research or testing methods</h3>
+            <p class="placeholder-copy">We surveyed students about their interest in using the app and the types of rewards they would like to earn. We conducted usability testing on navigation and various features.</p>
+          </div>
+          <div class="research-item">
+            <h3>What we observed</h3>
+            <p class="placeholder-copy">Students felt the original interface was too busy, though they found the navigation clear and intuitive. They preferred Indiana University–related rewards, such as basketball tickets and merchandise, over rewards from off-campus restaurants. Students also responded positively to the idea of a leaderboard and adding friends, seeing friendly competition as another source of motivation.</p>
+          </div>
+          <div class="research-item">
+            <h3>What changed as a result</h3>
+            <p class="placeholder-copy">We used this feedback to simplify the interface while preserving the navigation students found easy to use. We emphasized extrinsic motivation through campus-related rewards and added social features, including a leaderboard and the ability to add friends to encourage friendly competition.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="iterations-title">
+        <h2 id="iterations-title">Design Iterations</h2>
+        <div class="iteration-list">
+          <article class="iteration-item">
+            <div class="comparison-grid">
+              <div class="iteration-panel">
+                <p class="placeholder-label">Before</p>
+                <div class="iteration-image-frame">
+                  <button class="image-viewer-button" type="button" data-persona-src="porfolio%20inspo/home-page-before.png" data-persona-alt="Checkpoint home page before redesign" aria-label="View home page earlier design full screen">
+                    <img src="porfolio inspo/home-page-before.png" alt="Checkpoint home page before redesign">
+                  </button>
+                </div>
+              </div>
+              <div class="iteration-panel">
+                <p class="placeholder-label">After</p>
+                <div class="iteration-image-frame">
+                  <button class="image-viewer-button" type="button" data-persona-src="porfolio%20inspo/home-page-after.png" data-persona-alt="Checkpoint home page after redesign" aria-label="View home page final design full screen">
+                    <img src="porfolio inspo/home-page-after.png" alt="Checkpoint home page after redesign">
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="iteration-caption">
+              <h3>Iteration 1</h3>
+              <p class="placeholder-copy">We redesigned the home screen after students said the original interface felt too busy. The updated layout groups the weather, class schedule, and rain bonus into separate cards, making the information easier to scan. We also clarified the reward message and changed the main button to “Choose a walk,” making the next step more specific. The labeled bottom keeps the navigation students found intuitive while making each destination clearer.</p>
+            </div>
+          </article>
+          <article class="iteration-item">
+            <div class="comparison-grid">
+              <div class="iteration-panel">
+                <p class="placeholder-label">Before</p>
+                <div class="iteration-image-frame">
+                  <button class="image-viewer-button" type="button" data-persona-src="porfolio%20inspo/points-page-before.png" data-persona-alt="Checkpoint points page before redesign" aria-label="View points page earlier design full screen">
+                    <img src="porfolio inspo/points-page-before.png" alt="Checkpoint points page before redesign">
+                  </button>
+                </div>
+              </div>
+              <div class="iteration-panel">
+                <p class="placeholder-label">After</p>
+                <div class="iteration-image-frame">
+                  <button class="image-viewer-button" type="button" data-persona-src="porfolio%20inspo/points-page-after.png" data-persona-alt="Checkpoint points page after redesign" aria-label="View points page final design full screen">
+                    <img src="porfolio inspo/points-page-after.png" alt="Checkpoint points page after redesign">
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="iteration-caption">
+              <h3>Iteration 2</h3>
+              <p class="placeholder-copy">We simplified the points screen after students said the original interface felt too busy. The updated design uses a calmer color palette, clearer spacing, and a more organized layout to total the points, show progress toward the next reward, and make points history easier to scan. We made Rewards, Leaderboard, and My Friends easier to find while keeping the navigation clear and intuitive.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="prototype-title">
+        <div class="prototype-heading">
+          <h2 id="prototype-title">Try the interactive prototype</h2>
+          <a class="figma-fallback" href="https://www.figma.com/proto/0UOwLmx0VAbBxDpeJGMk8d/W10-High-Fidelity-Prototypes-3.5-4.0--Copy-?node-id=4-14&amp;p=f&amp;t=MYTewaax4rjYWfZr-0&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=4%3A14&amp;show-proto-sidebar=1" target="_blank" rel="noopener noreferrer">Open in Figma ↗</a>
+        </div>
+        <div class="prototype-frame">
+          <iframe title="Checkpoint interactive Figma prototype" src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fproto%2F0UOwLmx0VAbBxDpeJGMk8d%2FW10-High-Fidelity-Prototypes-3.5-4.0--Copy-%3Fnode-id%3D4-14%26p%3Df%26t%3DMYTewaax4rjYWfZr-0%26scaling%3Dscale-down%26content-scaling%3Dfixed%26page-id%3D0%253A1%26starting-point-node-id%3D4%253A14%26show-proto-sidebar%3D1" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="errors-title">
+        <h2 id="errors-title">Error States</h2>
+        <div class="error-list">
+          <article class="error-item">
+            <div class="error-image-frame">
+              <button class="image-viewer-button" type="button" data-persona-src="porfolio%20inspo/Location%20access%20needed.png" data-persona-alt="Checkpoint location access needed screen" aria-label="View location access error screen full screen">
+                <img src="porfolio inspo/Location access needed.png" alt="Checkpoint location access needed screen">
+              </button>
+            </div>
+            <div class="error-caption">
+              <h3>Location access needed</h3>
+              <p><strong>Trigger:</strong> The user opens Walk without location access enabled.</p>
+              <p><strong>Message shown:</strong> “Enable location to walk.” CheckPoint needs your location to preview routes and confirm when you arrive.</p>
+              <p><strong>Recovery:</strong> Open Settings → CheckPoint → Location, choose “While Using the App,” and enable Precise Location. The user can also choose “Not now” and browse rewards without location access.</p>
+            </div>
+          </article>
+          <article class="error-item">
+            <div class="error-image-frame">
+              <button class="image-viewer-button" type="button" data-persona-src="porfolio%20inspo/Invalid%20university%20email.png" data-persona-alt="Checkpoint add friend form showing an invalid university email" aria-label="View invalid university email error screen full screen">
+                <img src="porfolio inspo/Invalid university email.png" alt="Checkpoint add friend form showing an invalid university email">
+              </button>
+            </div>
+            <div class="error-caption">
+              <h3>Invalid university email</h3>
+              <p><strong>Trigger:</strong> The user enters an email address that is not a valid IU email.</p>
+              <p><strong>Message shown:</strong> “Use a valid IU email, such as name@iu.edu.” The screen also says to choose the IU example and try again.</p>
+              <p><strong>Recovery:</strong> Select “Use IU email example” and try again, or cancel.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <dialog class="persona-viewer" aria-label="Project image full screen">
+    <button class="persona-viewer-close" type="button" aria-label="Close full-screen image">×</button>
+    <img alt="">
+  </dialog>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Tia Raftis · Designed with intention</span>
+      <a href="index.html">Back to home ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector("#main-nav");
+    const personaViewer = document.querySelector(".persona-viewer");
+    const personaViewerImage = personaViewer.querySelector("img");
+    const personaViewerClose = personaViewer.querySelector(".persona-viewer-close");
+    let activePersonaButton;
+
+    document.querySelectorAll(".image-viewer-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        activePersonaButton = button;
+        personaViewerImage.src = button.dataset.personaSrc;
+        personaViewerImage.alt = button.dataset.personaAlt;
+        personaViewer.showModal();
+        personaViewerClose.focus();
+      });
+    });
+
+    personaViewerClose.addEventListener("click", () => personaViewer.close());
+    personaViewer.addEventListener("click", (event) => {
+      if (event.target === personaViewer) personaViewer.close();
+    });
+    personaViewer.addEventListener("close", () => {
+      if (activePersonaButton) activePersonaButton.focus();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && personaViewer.open) {
+        event.preventDefault();
+        personaViewer.close();
+      }
+    });
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
+      navigation.dataset.open = String(!isOpen);
+    });
+
+    navigation.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        navigation.dataset.open = "false";
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation");
+      }
+    });
+
+    document.querySelector("#year").textContent = String(new Date().getFullYear());
+  </script>
+</body>
+</html>
