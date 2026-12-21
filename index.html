@@ -110,6 +110,7 @@
       color: #fff8ed;
       width: 100vw;
       margin-left: calc(50% - 50vw);
+      touch-action: pan-y;
     }
     .hero::before {
       position: absolute;
@@ -144,11 +145,10 @@
       object-fit: contain;
       pointer-events: none;
       user-select: none;
-      -webkit-user-drag: none;
-      draggable: false;
     }
     .hero { cursor: grab; }
     .hero.dragging { cursor: grabbing; }
+    .hero-actions a, .hero-actions button { touch-action: manipulation; }
     .hero .eyebrow { color: #d7eff5; }
     .hero-grid {
       display: grid;
@@ -660,24 +660,33 @@
         });
 
         // ── Mouse drag ──
-        const mouse = Mouse.create(hero);
-        // Fix scroll offset so mouse position is accurate
-        mouse.element.removeEventListener('mousewheel', mouse.mousewheel);
-        mouse.element.removeEventListener('DOMMouseScroll', mouse.mousewheel);
+        const supportsFinePointer = window.matchMedia('(pointer: fine)').matches;
+        const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+        let mc = null;
 
-        const mc = MouseConstraint.create(engine, {
-          mouse,
-          constraint: { stiffness: 0.14, damping: 0.12, render: { visible: false } },
-        });
-        World.add(world, mc);
+        if (supportsFinePointer && !isTouchDevice) {
+          const mouse = Mouse.create(hero);
+          mouse.element.removeEventListener('mousewheel', mouse.mousewheel);
+          mouse.element.removeEventListener('DOMMouseScroll', mouse.mousewheel);
+
+          mc = MouseConstraint.create(engine, {
+            mouse,
+            constraint: { stiffness: 0.14, damping: 0.12, render: { visible: false } },
+          });
+          World.add(world, mc);
+
+          Events.on(mc, 'startdrag', () => hero.classList.add('dragging'));
+          Events.on(mc, 'enddrag',   () => hero.classList.remove('dragging'));
+        }
 
         const runner = Runner.create();
-        const dragMask = mc.collisionFilter.mask;
         let runnerRunning = false;
+        const dragMask = mc ? mc.collisionFilter.mask : 0;
         pauseLetterPhysics = () => {
-          mc.collisionFilter.mask = 0;
-          mc.constraint.bodyB = null;
-          mouse.button = -1;
+          if (mc) {
+            mc.collisionFilter.mask = 0;
+            mc.constraint.bodyB = null;
+          }
           hero.classList.remove('dragging');
           if (runnerRunning) {
             Runner.stop(runner);
@@ -685,8 +694,9 @@
           }
         };
         resumeLetterPhysics = () => {
-          mc.collisionFilter.mask = dragMask;
-          mouse.button = -1;
+          if (mc) {
+            mc.collisionFilter.mask = dragMask;
+          }
           if (!runnerRunning) {
             Runner.run(runner, engine);
             runnerRunning = true;
@@ -694,9 +704,6 @@
         };
         if (motionPaused) pauseLetterPhysics();
         else resumeLetterPhysics();
-
-        Events.on(mc, 'startdrag', () => hero.classList.add('dragging'));
-        Events.on(mc, 'enddrag',   () => hero.classList.remove('dragging'));
 
         // ── Runner ──
         // ── Sync DOM ← physics every frame ──
@@ -739,6 +746,16 @@
         });
       }
     })();
+
+    document.querySelectorAll('.hero-actions a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        const target = document.querySelector(link.hash);
+        if (!target) return;
+        event.preventDefault();
+        target.scrollIntoView({ behavior: motionPaused ? 'auto' : 'smooth', block: 'start' });
+        history.pushState(null, '', link.hash);
+      });
+    });
   </script>
 </body>
 </html>
